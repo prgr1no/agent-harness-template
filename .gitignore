@@ -1,0 +1,26 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+.venv/
+
+# Config local por máquina (nunca compartir)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Datos y logs
+data/
+logs/
+*.log
+
+# SO / editores
+.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,34 @@
+# CODEOWNERS — quién debe aprobar cambios a la INFRAESTRUCTURA DE CONTROL.
+# Con require_code_owner_reviews activo (setup-branch-protection.sh), tocar el gate,
+# los hooks, el CI o las convenciones exige la aprobación del owner, no de cualquier
+# colaborador. Evita que se relaje la jaula sin darse cuenta.
+#
+# Sustituye @owner por tu usuario/equipo de GitHub.
+
+# El propio CODEOWNERS y toda la config de CI/gate
+/.github/                       @owner
+/CODEOWNERS                     @owner
+/.github/CODEOWNERS             @owner
+
+# Gate de review y librería compartida
+/scripts/require-review.sh      @owner
+/scripts/check-audit-trail.sh   @owner
+/scripts/lib/                   @owner
+/scripts/git-hooks/             @owner
+/scripts/install-hooks.sh       @owner
+/scripts/setup-branch-protection.sh @owner
+/scripts/verify-agent-harness.sh @owner
+/scripts/verify-hook-adapters.sh @owner
+/scripts/doctor.sh                 @owner
+/scripts/bootstrap.sh            @owner
+/scripts/smoke-test-engine.sh    @owner
+/scripts/smoke-test-all-engines.sh @owner
+/scripts/verify-github-flow.sh   @owner
+/docs/SUPPORT.md                 @owner
+
+# Definiciones de agentes, skills y convenciones
+/.claude/agents/                @owner
+/.claude/skills/                @owner
+/.agents/hooks/                 @owner
+/docs/CONVENTIONS.md            @owner
+/AGENTS.md                      @owner
