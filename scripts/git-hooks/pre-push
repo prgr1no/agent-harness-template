@@ -1,0 +1,5 @@
+#!/bin/sh
+# pre-push — gate de RAMA: no dejes empujar código de rama sin un REVIEW APROBADO
+# ligado al diff base...HEAD. Delega en el gate canónico (misma lib que el CI).
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"   # .git/hooks -> repo root
+exec "$ROOT/scripts/require-review.sh"

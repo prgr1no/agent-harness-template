@@ -1,0 +1,29 @@
+#!/bin/sh
+# pre-commit — rápido, por commit: secretos + lint. NO gate-a el review (eso es de
+# rama y va en pre-push, para que auditor/CI/local midan el MISMO objeto base...HEAD).
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"   # .git/hooks -> repo root
+
+# Secretos: gitleaks (real) si está; si no, heurística de la lib como aviso.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact -v || { echo "BLOQUEADO: gitleaks detectó secretos." >&2; exit 1; }
+else
+  . "$ROOT/scripts/lib/checks.sh"
+  for f in $(git diff --cached --name-only 2>/dev/null); do
+    case "$f" in .claude/reviews/*) continue ;; esac
+    [ -f "$f" ] && scan_file_secrets "$f"
+  done
+  echo "NOTA: gitleaks no instalado; secretos solo heurístico (aviso). CI lo cubre." >&2
+fi
+
+# Ruff sobre .py staged (bloquea si hay errores). NUL-safe: rutas con espacios
+# o caracteres raros no rompen el pase ni lo esquivan.
+if command -v ruff >/dev/null 2>&1; then
+  if git diff --cached --name-only --diff-filter=ACMR -z 2>/dev/null \
+      | grep -z '\.py$' | grep -zc . >/dev/null 2>&1; then
+    git diff --cached --name-only --diff-filter=ACMR -z | grep -z '\.py$' \
+      | xargs -0 -r ruff check -- \
+      || { echo "BLOQUEADO: ruff check falló." >&2; exit 1; }
+  fi
+fi
+
+exit 0
