@@ -10,6 +10,22 @@ garantías. No significa que todos tengan la misma ergonomía.
 | Hermes | Hooks .agents/ + Git + CI | AGENTS.md y playbooks enlazados | Soportado, sujeto a smoke E2E |
 | ChatGPT sin herramientas | Ninguno | Solo asesoramiento | No soportado como ejecutor |
 
+## Modelo recomendado por rol (ADR-0003)
+
+El orquestador (Claude Code) corre en **Fable** — fijado en el subagente, no hace
+falta config. Para el **constructor** (rol de mayor volumen de tokens, menor
+necesidad del modelo más caro):
+
+- **Claude Code / Hermes-builder:** ya fijado a Sonnet en el subagente
+  (`.claude/agents/hermes-builder.md`, `model: claude-sonnet-5`).
+- **Codex:** selecciona un modelo de coste medio (equivalente a Sonnet) en tu config
+  de Codex (`~/.codex/config.toml` o `--model`) para las tareas de construcción.
+- **Hermes:** fija el modelo del agente constructor en tu config de Hermes al
+  equivalente de Sonnet, si el motor lo permite.
+
+Ninguno de los dos es forzable desde este repo (son config de cada motor, fuera de
+`.claude/`); es una recomendación, no una garantía que el harness verifique.
+
 ## Criterio de aceptación
 
 Un motor está verde cuando scripts/smoke-test-engine.sh demuestra en un repositorio

@@ -4,6 +4,12 @@
 - **Fecha:** 2026-07-11
 - **Decisores:** orchestrator / owner
 
+> Esta ADR es sobre el **advisor tool de la API** (una llamada, executor + advisor):
+> el `model` del advisor solo acepta Opus 4.8/4.7, nunca Fable (par inválido → 400).
+> Para qué modelo usa cada **subagente de Claude Code** en el pipeline interactivo
+> (Fable orquestador, Sonnet constructor), ver
+> [ADR-0003](0003-model-per-role.md) — es una decisión distinta, no la contradice.
+
 ## Contexto
 
 Nuestro modelo de trabajo (Claude orquesta y dirige; Hermes construye) es, a nivel
