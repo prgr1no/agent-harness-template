@@ -2,6 +2,7 @@
 name: orchestrator
 description: Claude actuando como orquestador del ciclo de vida de un proyecto. Dirige el flujo grill → spec → tickets → implement → audit, decide QUÉ se hace y en qué orden, y delega la construcción en el subagente hermes-builder. No escribe código de producto directamente; coordina y valida.
 tools: ["*"]
+model: claude-fable-5
 ---
 
 # Orchestrator (Claude)

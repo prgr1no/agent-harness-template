@@ -19,10 +19,17 @@ just-in-time.
 
 - **Claude = orquestador** (`.claude/agents/orchestrator.md`): dirige el pipeline,
   decide QUÉ y en qué orden, delega la construcción. No escribe código de producto.
-- **Hermes = constructor** (`.claude/agents/hermes-builder.md`): implementa tickets
-  cerrados con TDD. No decide alcance.
+  Corre en **Claude Fable 5** (fijado en el frontmatter, `model: claude-fable-5`):
+  es el rol de mayor apalancamiento (decide specs y tickets), así que usa el modelo
+  más capaz para razonamiento largo. Ver [ADR-0003](docs/adr/0003-model-per-role.md).
+- **Hermes/Codex = constructor** (`.claude/agents/hermes-builder.md`): implementa
+  tickets cerrados con TDD. No decide alcance. Corre en **Sonnet** — mucho volumen
+  de tokens, poca necesidad del modelo más caro. Fijado en el subagente de Claude
+  Code (`model: claude-sonnet-5`); para Hermes/Codex es una recomendación de config
+  (`docs/SUPPORT.md`).
 - **Security Auditor** (`.claude/agents/security-auditor.md`): cierra el ciclo (3 ejes:
   seguridad, estándares, spec). Sin su aprobación no se marca ninguna tarea completada.
+  No lleva modelo fijado — hereda el de la sesión que lo invoca.
 
 ## Pipeline (no saltar fases)
 
