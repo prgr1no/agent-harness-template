@@ -1,5 +1,5 @@
 # CI — garantía a nivel de repo. Dos jobs:
-#   quality     — calidad y seguridad (ruff, mypy, bandit, pytest, gitleaks, harness)
+#   quality     — calidad y seguridad (gitleaks + scripts/verify.sh + harness)
 #   audit-trail — en PRs: exige un review versionado APROBADO ligado al diff del PR
 #
 # La AUTORIDAD de aprobación la da branch protection (review humano obligatorio) —
@@ -35,18 +35,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Instalar tooling
-        run: pip install ruff mypy bandit pytest
-      - name: Ruff (formato + lint)
-        run: |
-          ruff format --check .
-          ruff check .
-      - name: mypy (si hay src/)
-        run: if [ -d src ]; then mypy --strict src; else echo "sin src/, se omite"; fi
-      - name: bandit (seguridad estática)
-        run: if [ -d src ]; then bandit -r src; else echo "sin src/, se omite"; fi
-      - name: pytest (si hay tests/)
-        run: if [ -d tests ]; then pytest -x; else echo "sin tests/, se omite"; fi
+      - name: Instalar tooling (pineado en requirements-dev.txt)
+        run: pip install -r requirements-dev.txt
+      # Una sola fuente de verdad: el CI ejecuta el mismo entrypoint que el agente
+      # usa en local (ruff format+lint, y si existen: mypy, bandit, module-size,
+      # lint-imports, pytest con suelo de cobertura).
+      - name: Verificación del producto (scripts/verify.sh)
+        run: bash scripts/verify.sh
       - name: Verificar el harness de agentes
         run: bash scripts/verify-agent-harness.sh
 
