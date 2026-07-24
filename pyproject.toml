@@ -1,0 +1,63 @@
+# Toolchain de calidad por defecto del template (QG del proyecto padre easm).
+# Un proyecto nuevo nace con los gates puestos: complejidad ciclomática,
+# tamaño de funciones, cobertura y (opcional, descomentar) contratos de capas.
+#
+# [project] queda comentado a propósito: el template en sí no es instalable.
+# Descoméntalo y rellénalo al instanciar si el proyecto se empaqueta.
+#
+# [project]
+# name = "my-project"
+# version = "0.1.0"
+# requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "S", "T20", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+# Mecaniza la regla "funciones <= ~40 líneas" de docs/CONVENTIONS.md.
+max-statements = 40
+
+[tool.ruff.lint.per-file-ignores]
+# Fixtures y parametrize superan legítimamente los umbrales de argumentos.
+"tests/**/*.py" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+# Suelo greenfield: los proyectos nuevos empiezan estrictos (el padre easm usa
+# 70 sobre una base heredada). Bajarlo es una decisión visible en review.
+fail_under = 80
+show_missing = true
+skip_covered = true
+
+# Contratos de dirección de dependencias (import-linter). Descomentar y adaptar
+# los nombres de capas al layout real del proyecto; verify.sh los ejecuta
+# automáticamente cuando la sección está activa.
+#
+# [tool.importlinter]
+# root_packages = ["src"]
+# include_external_packages = true
+#
+# [[tool.importlinter.contracts]]
+# name = "Layered: presentation -> services -> repositories"
+# type = "layers"
+# layers = ["src.presentation", "src.services", "src.repositories"]
+#
+# [[tool.importlinter.contracts]]
+# name = "Presentation must not import repositories directly"
+# type = "forbidden"
+# source_modules = ["src.presentation"]
+# forbidden_modules = ["src.repositories"]
+# allow_indirect_imports = true

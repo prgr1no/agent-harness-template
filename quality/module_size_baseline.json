@@ -1,0 +1,10 @@
+{
+  "limit": 200,
+  "paths": [
+    "src"
+  ],
+  "exclude_dirs": [
+    "__pycache__"
+  ],
+  "files": {}
+}

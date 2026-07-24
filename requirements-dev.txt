@@ -1,0 +1,11 @@
+# Dependencias de desarrollo/CI, pineadas (espejo del proyecto padre easm).
+# El CI instala exactamente esto — nada de `pip install <tool>` sin versión.
+ruff==0.15.8
+mypy==2.3.0
+pytest==8.3.3
+pytest-asyncio==0.25.3
+pytest-cov==7.1.0
+pip-audit==2.7.3
+bandit==1.9.4
+import-linter==2.13
+grimp==3.15
