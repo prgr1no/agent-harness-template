@@ -70,8 +70,10 @@ enseña*). El **review humano** cierra tras la auditoría IA.
     (`scripts/setup-branch-protection.sh`) exige **review de un CODE OWNER** (ver
     `.github/CODEOWNERS`), `require_last_push_approval`, checks de CI y sin bypass de
     admins. La IA escribe el REVIEW pero **no puede aprobar el PR**.
-  - **Garantía de repo** (`.github/workflows/ci.yml`): job `quality` (ruff, mypy,
-    bandit, pytest, gitleaks, `verify-agent-harness.sh`) + job `audit-trail` que exige
+  - **Garantía de repo** (`.github/workflows/ci.yml`): job `quality` (gitleaks +
+    `scripts/verify.sh` — ruff, y si existen src/tests: mypy, bandit, module-size,
+    lint-imports, pytest con suelo de cobertura — + `verify-agent-harness.sh`) + job
+    `audit-trail` que exige
     un review versionado APROBADO **ligado al diff del PR** (mismo objeto que el gate
     local: ambos usan `scripts/lib/scope.sh`).
   - Lógica y "scope" definidos UNA vez en `scripts/lib/` (`checks.sh`, `scope.sh`);

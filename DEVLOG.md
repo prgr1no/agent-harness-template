@@ -25,7 +25,11 @@
 
 <!-- El ticket / fase en curso y el siguiente paso concreto. Una o dos líneas. -->
 
-_(Nada en curso.)_
+- T-001 (quality gates) en rama `feat/t-001-quality-gates`: ficheros no
+  protegidos hechos (pyproject, requirements-dev, verify.sh,
+  check_module_sizes.py, quality/, README, TASKS). Pendiente: aplicar patch
+  de protegidos (checks.sh, ci.yml, CODEOWNERS, CONVENTIONS, AGENTS — lo
+  aplica el owner o sesión con su vouch), auditoría, PR.
 
 ## To-do inmediato
 
