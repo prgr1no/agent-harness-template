@@ -37,6 +37,10 @@ jobs:
           python-version: "3.11"
       - name: Instalar tooling (pineado en requirements-dev.txt)
         run: pip install -r requirements-dev.txt
+      # Control mecánico de CVEs sobre el propio toolchain pineado (el hallazgo
+      # de la auditoría T-001 —pytest vulnerable— lo habría cazado este paso).
+      - name: pip-audit del toolchain
+        run: pip-audit -r requirements-dev.txt --no-deps
       # Una sola fuente de verdad: el CI ejecuta el mismo entrypoint que el agente
       # usa en local (ruff format+lint, y si existen: mypy, bandit, module-size,
       # lint-imports, pytest con suelo de cobertura).

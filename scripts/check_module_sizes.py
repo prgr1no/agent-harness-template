@@ -15,6 +15,7 @@ import json
 import logging
 import sys
 from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger("check_module_sizes")
 
@@ -23,7 +24,7 @@ EXIT_OK = 0
 EXIT_VIOLATIONS = 1
 
 
-def load_baseline(path: Path) -> dict:
+def load_baseline(path: Path) -> dict[str, Any]:
     """Load the baseline JSON (limit, paths, exclude_dirs, files).
 
     Args:
@@ -33,7 +34,8 @@ def load_baseline(path: Path) -> dict:
         The parsed baseline dict.
     """
     with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
+        baseline: dict[str, Any] = json.load(handle)
+    return baseline
 
 
 def count_lines(path: Path) -> int:
@@ -48,7 +50,7 @@ def count_lines(path: Path) -> int:
     return path.read_bytes().count(b"\n")
 
 
-def measure_modules(baseline: dict, root: Path) -> dict[str, int]:
+def measure_modules(baseline: dict[str, Any], root: Path) -> dict[str, int]:
     """Measure every tracked Python module under the configured paths.
 
     Args:
@@ -68,7 +70,7 @@ def measure_modules(baseline: dict, root: Path) -> dict[str, int]:
     return sizes
 
 
-def find_violations(baseline: dict, sizes: dict[str, int]) -> list[str]:
+def find_violations(baseline: dict[str, Any], sizes: dict[str, int]) -> list[str]:
     """Compare measured sizes against the limit and the baseline.
 
     Args:
@@ -91,7 +93,7 @@ def find_violations(baseline: dict, sizes: dict[str, int]) -> list[str]:
     return violations
 
 
-def shrink_baseline(baseline: dict, sizes: dict[str, int]) -> dict:
+def shrink_baseline(baseline: dict[str, Any], sizes: dict[str, int]) -> dict[str, Any]:
     """Return a baseline whose entries only ever decrease or disappear.
 
     Entries are removed when the file dropped to the limit or vanished, and

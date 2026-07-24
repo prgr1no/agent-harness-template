@@ -25,11 +25,11 @@
 
 <!-- El ticket / fase en curso y el siguiente paso concreto. Una o dos líneas. -->
 
-- T-001 (quality gates) en rama `feat/t-001-quality-gates`: ficheros no
-  protegidos hechos (pyproject, requirements-dev, verify.sh,
-  check_module_sizes.py, quality/, README, TASKS). Pendiente: aplicar patch
-  de protegidos (checks.sh, ci.yml, CODEOWNERS, CONVENTIONS, AGENTS — lo
-  aplica el owner o sesión con su vouch), auditoría, PR.
+- T-001 (quality gates) en rama `feat/t-001-quality-gates`: todo aplicado
+  (protegidos incluidos, con vouch del owner). 1ª auditoría RECHAZADO por
+  CVE en pytest 8.3.3 → subido a 9.0.3 (+ pytest-asyncio 1.4.0), pip-audit
+  añadido al CI, tipado estricto del gate script. Pendiente: re-auditoría,
+  PR.
 
 ## To-do inmediato
 
