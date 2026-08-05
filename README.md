@@ -53,6 +53,19 @@ only when a design question can't be resolved on paper).
 4. **Human review** — the PR review on GitHub. This is the real authority; the
    AI can write the audit trail but cannot approve its own PR (see below).
 
+### Quality gates: measurable by default
+
+New projects are born with a gated Python toolchain (pinned in
+`requirements-dev.txt`, configured in `pyproject.toml`): cyclomatic complexity
+(ruff `C901` ≤ 10) and function size (`PLR0915` ≤ 40 statements), a module-size
+ratchet (`scripts/check_module_sizes.py`, 200-line limit with a shrink-only
+baseline in `quality/`), a coverage floor (`fail_under = 80`) and optional
+import-direction contracts (import-linter). `bash scripts/verify.sh` is the
+single "done means green" entrypoint — CI runs the exact same script, and every
+gate auto-activates the moment `src/` or `tests/` exist. The point (borrowed
+from Robert Martin's take on AI-written code): infer quality from indicators
+instead of reading every generated line.
+
 ### Enforcement: three honest layers
 
 Skills *ask* for good behavior. What actually holds it together is layered, and
@@ -292,6 +305,20 @@ que es opcional: solo cuando una duda de diseño no se resuelve sobre el papel).
 - *Implementar enseña*: ante una duda de diseño, un `prototype` desechable antes de la spec.
 - **Contexto just-in-time**: punteros y carga bajo demanda; el contexto es finito.
 - **`DEVLOG.md`** es la memoria del agente entre sesiones; **`docs/METRICS.md`** dice si el método mejora.
+
+### Quality gates: medibles por defecto
+
+Los proyectos nuevos nacen con el toolchain Python ya gated (pineado en
+`requirements-dev.txt`, configurado en `pyproject.toml`): complejidad
+ciclomática (ruff `C901` ≤ 10) y tamaño de función (`PLR0915` ≤ 40 statements),
+ratchet de tamaño de módulos (`scripts/check_module_sizes.py`, límite 200 con
+baseline en `quality/` que solo encoge), suelo de cobertura (`fail_under = 80`)
+y contratos de dirección de imports opcionales (import-linter). `bash
+scripts/verify.sh` es el entrypoint único de "hecho = verde" — el CI ejecuta
+exactamente el mismo script, y cada gate se activa solo en cuanto existen
+`src/` o `tests/`. La idea (prestada del enfoque de Robert Martin para código
+escrito por IA): inferir la calidad desde indicadores en vez de leer cada
+línea generada.
 
 ### Enforcement: dos capas, honestas sobre lo que garantizan
 

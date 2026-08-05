@@ -30,7 +30,8 @@ protect_check() {
                  "scripts/check-audit-trail.sh" "scripts/setup-branch-protection.sh" \
                  "scripts/bootstrap.sh" "scripts/smoke-test-engine.sh" \
                  "scripts/smoke-test-all-engines.sh" "scripts/verify-github-flow.sh" \
-                 "scripts/doctor.sh" ".github/" \
+                 "scripts/doctor.sh" "scripts/verify.sh" "scripts/check_module_sizes.py" \
+                 ".github/" \
                  "docs/CONVENTIONS.md" "CLAUDE.md" "AGENTS.md"; do
     case "$1" in
       *"$pattern"*)

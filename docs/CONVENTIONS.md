@@ -5,10 +5,12 @@
 > (`security-auditor`) lee este fichero como fuente de estándares (Eje 2). Es config
 > de framework: lo protege `protect-configs.sh`, solo el owner lo modifica.
 >
-> **Sobre los tamaños:** los límites de línea son un **disparador de revisión**, no un
-> rechazo automático. Superarlos hace que el auditor pida justificación o refactor;
-> a veces "se justifica" es la respuesta honesta (un dispatcher, un builder). No se
-> trocea lógica cohesiva solo para bajar de un número.
+> **Sobre los tamaños:** desde T-001 tienen **suelo mecánico** (lo obliga el tooling:
+> ruff `C901`≤10 y `PLR0915`≤40 statements por función; ficheros ≤200 líneas vía
+> `scripts/check_module_sizes.py` con baseline-ratchet en `quality/`). Por encima de
+> ese suelo siguen siendo **disparador de revisión**: el auditor pide justificación o
+> refactor, y a veces "se justifica" es la respuesta honesta (un dispatcher, un
+> builder). Excepciones puntuales: `# noqa` visible y justificado en el propio PR.
 
 ## Tooling (lo obligan las herramientas, no la revisión)
 
@@ -17,7 +19,13 @@ herramienta ya obliga NO se vuelve a discutir en la auditoría** — el auditor 
 en lo que requiere juicio. Stack:
 
 - **Ruff** — formato + lint (sustituye a black, isort, flake8, pylint, pyupgrade):
-  `ruff format` y `ruff check --fix`.
+  `ruff format` y `ruff check --fix`. Incluye complejidad (`C90`, `PLR09xx`).
+- **import-linter** — contratos de dirección de dependencias entre capas
+  (sección `[tool.importlinter]` de `pyproject.toml`; descomentar al fijar el layout).
+- **coverage** — suelo de cobertura `fail_under = 80` (pyproject); lo aplica
+  `scripts/verify.sh` al final de la suite.
+- **check_module_sizes.py** — ratchet de tamaño de módulos (límite 200; la baseline
+  `quality/module_size_baseline.json` solo puede encoger).
 - **mypy --strict** — tipos entre módulos.
 - **bandit** — escaneo de seguridad estático (`bandit -r src/`); cubre automáticamente
   buena parte de la lista negra de abajo.
@@ -61,7 +69,7 @@ Reglas:
 - f-strings siempre (ni `%` ni `.format()`).
 - Excepciones específicas con contexto; nunca `except Exception` sin loguear y re-lanzar.
 - Compatibilidad Python 3.10+.
-- Funciones ≤ 40 líneas y ficheros ≤ 200 líneas (**disparador de revisión**, ver cabecera).
+- Funciones ≤ 40 líneas y ficheros ≤ 200 líneas (suelo mecánico + disparador de revisión, ver cabecera).
 
 ## Lista negra de seguridad (todos los lenguajes)
 

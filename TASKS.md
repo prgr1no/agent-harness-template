@@ -28,11 +28,35 @@
 - Visto bueno owner: (pendiente | OK)
 -->
 
-_(Sin tickets todavía.)_
+### T-001 · Añadir quality gates medibles al toolchain Python por defecto
+- Estado: en auditoría
+- Depende de: ninguno
+- Constructor: claude (orquestador; port del QG-1 de easm-platform)
+- Veredicto auditor: pendiente
+- Visto bueno owner: pendiente
+- Alcance: `pyproject.toml` con ruff C901/PLR09xx (complejidad ≤10, ≤40
+  statements/función), suelo de cobertura 80, contratos import-linter de
+  ejemplo (comentados); `requirements-dev.txt` pineado (elimina el
+  `pip install` sin versión del CI); `scripts/verify.sh` nuevo (entrypoint
+  único con guardas `if [ -d src ]` — cada gate se activa al existir el
+  código); `scripts/check_module_sizes.py` (ratchet, límite 200, baseline
+  `quality/module_size_baseline.json` que solo encoge); CI job `quality`
+  pasa a ejecutar `scripts/verify.sh`; los dos scripts nuevos entran en
+  `protect_check` + CODEOWNERS. Inspiración: layered guardrails de
+  Robert Martin para código de IA (indicadores, no lectura línea a línea).
+- Nota (hunks de owner): `scripts/lib/checks.sh`, `.github/workflows/ci.yml`,
+  `.github/CODEOWNERS`, `docs/CONVENTIONS.md` y `AGENTS.md` son ficheros
+  protegidos (`protect-configs.sh`) — sus cambios van en un patch preparado
+  que aplica el owner (o esta sesión con vouch explícito del owner).
 
 ## Log de decisiones
 
 <!-- Cada entrada: fecha · fase · decisión · razonamiento. Las de arquitectura
      van además como ADR en docs/adr/. -->
 
-_(Sin decisiones todavía.)_
+- 2026-07-24 · T-001 · Umbrales: complejidad 10, statements 40, módulos 200,
+  cobertura 80 (greenfield; easm usa 70 sobre base heredada). Ratchet en vez de
+  refactor: la baseline de tamaños solo puede encoger y `--update` nunca sube.
+  La baseline vive en `quality/` (no en `scripts/`) para que cualquier agente
+  pueda encogerla aunque el script del gate sea owner-protected. El CI ejecuta
+  `scripts/verify.sh` en vez de duplicar pasos: una sola fuente de verdad.

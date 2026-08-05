@@ -24,6 +24,8 @@
 /scripts/smoke-test-engine.sh    @owner
 /scripts/smoke-test-all-engines.sh @owner
 /scripts/verify-github-flow.sh   @owner
+/scripts/verify.sh               @owner
+/scripts/check_module_sizes.py   @owner
 /docs/SUPPORT.md                 @owner
 
 # Definiciones de agentes, skills y convenciones

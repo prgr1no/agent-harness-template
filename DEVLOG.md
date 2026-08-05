@@ -25,7 +25,11 @@
 
 <!-- El ticket / fase en curso y el siguiente paso concreto. Una o dos líneas. -->
 
-_(Nada en curso.)_
+- T-001 (quality gates) en rama `feat/t-001-quality-gates`: todo aplicado
+  (protegidos incluidos, con vouch del owner). 1ª auditoría RECHAZADO por
+  CVE en pytest 8.3.3 → subido a 9.0.3 (+ pytest-asyncio 1.4.0), pip-audit
+  añadido al CI, tipado estricto del gate script. Pendiente: re-auditoría,
+  PR.
 
 ## To-do inmediato
 
