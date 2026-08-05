@@ -29,11 +29,14 @@
 -->
 
 ### T-001 · Añadir quality gates medibles al toolchain Python por defecto
-- Estado: en auditoría
+- Estado: completado (PR #3, squash-merge 2026-08-05)
 - Depende de: ninguno
 - Constructor: claude (orquestador; port del QG-1 de easm-platform)
-- Veredicto auditor: pendiente
-- Visto bueno owner: pendiente
+- Veredicto auditor: APROBADO (2ª pasada; la 1ª RECHAZADO por CVE en pytest
+  8.3.3 → subido a 9.0.3 + paso pip-audit en CI; ver REVIEW-T-001.md)
+- Visto bueno owner: OK (merge autorizado explícitamente con --admin: PR de
+  identidad única — GitHub no permite aprobar el propio PR; checks verdes y
+  review IA ligado al hash como rastro)
 - Alcance: `pyproject.toml` con ruff C901/PLR09xx (complejidad ≤10, ≤40
   statements/función), suelo de cobertura 80, contratos import-linter de
   ejemplo (comentados); `requirements-dev.txt` pineado (elimina el
